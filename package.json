@@ -1,0 +1,9 @@
+{
+  "name": "ramana-portfolio-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "setup:secrets": "powershell -NoProfile -ExecutionPolicy Bypass -File ./Set-Portfolio-Secrets.ps1"
+  }
+}

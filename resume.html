@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramana Margam | Resume</title>
+  <meta
+    name="description"
+    content="Modern resume of Ramana Margam, Software Engineer II focused on backend systems, platform delivery, AI-assisted engineering, and cloud-native execution."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef3fb;
+      --panel: #ffffff;
+      --text: #17243a;
+      --muted: #4d6287;
+      --line: rgba(23, 36, 58, 0.1);
+      --blue: #115dff;
+      --cyan: #17b7d8;
+      --violet: #6a70ff;
+      --gold: #c78d2c;
+      --soft: #eef5ff;
+      --soft-2: #f9fbff;
+      --shadow: 0 24px 60px rgba(21, 42, 84, 0.12);
+      --radius: 1.35rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Sora", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(17, 93, 255, 0.08), transparent 24%),
+        radial-gradient(circle at top right, rgba(106, 112, 255, 0.08), transparent 20%),
+        linear-gradient(180deg, #f8fbff 0%, #ecf2fb 100%);
+      padding: 1.25rem;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .resume-shell {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+    }
+
+    .actions {
+      position: sticky;
+      top: 1rem;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      padding: 0.9rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .actions a,
+    .actions button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9rem;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .actions .primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: #fff;
+    }
+
+    .resume-card {
+      border: 1px solid var(--line);
+      border-radius: 1.7rem;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 2rem;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(17, 93, 255, 0.12), transparent 22%),
+        radial-gradient(circle at 86% 18%, rgba(23, 183, 216, 0.12), transparent 22%),
+        linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 1.4rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      letter-spacing: -0.05em;
+    }
+
+    .hero .role {
+      margin: 0;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 1rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .summary {
+      margin-top: 1.15rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .hero-highlights {
+      display: grid;
+      gap: 0.8rem;
+      align-content: start;
+    }
+
+    .highlight {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1.1rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
+    }
+
+    .highlight strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 1.2rem;
+    }
+
+    .highlight span {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    .content {
+      display: grid;
+      gap: 1.25rem;
+      padding: 1.4rem;
+    }
+
+    .section {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .section h2 {
+      margin: 0;
+      width: fit-content;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(17, 93, 255, 0.1), rgba(106, 112, 255, 0.08), rgba(199, 141, 44, 0.08));
+      color: var(--blue);
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section p,
+    .section li {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .card-grid,
+    .skills-grid,
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    .mini-card,
+    .skill-card,
+    .experience-card {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #fcfdff 0%, #f5f8ff 100%);
+    }
+
+    .mini-card strong,
+    .skill-card strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    .experience-card {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .experience-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .experience-head h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.15rem;
+    }
+
+    .experience-head p {
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 0.85rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--blue);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    .keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .keywords span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.7rem 0.9rem;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split,
+      .card-grid,
+      .skills-grid,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-head {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .actions {
+        display: none;
+      }
+
+      .resume-card {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-shell">
+    <div class="actions">
+      <a class="primary" href="index.html">Back to Portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save PDF</button>
+      <a href="Ramana_Margam_ATS_Resume.doc" download="Ramana_Margam_ATS_Resume.doc">Download DOC</a>
+    </div>
+
+    <article class="resume-card">
+      <header class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Ramana Margam</h1>
+            <p class="role">Software Engineer II | Backend & Full Stack Engineer</p>
+            <div class="contact-line">
+              <span>Hyderabad, India</span>
+              <a href="tel:+918686068643">+91-8686068643</a>
+              <a href="mailto:ramanamargam.16@gmail.com">ramanamargam.16@gmail.com</a>
+              <a href="https://www.linkedin.com/in/ramana05/" target="_blank" rel="noreferrer">linkedin.com/in/ramana05</a>
+            </div>
+            <p class="summary">
+              Performance-oriented software engineer with nearly 3 years of
+              experience building scalable backend systems, enterprise APIs,
+              platform integrations, and AI-assisted engineering workflows.
+              Strong across Java, Spring Boot, Node.js, TypeScript, AWS,
+              Docker, Kubernetes, CI/CD, data pipelines, and modern backend
+              delivery. Known for learning fast, delivering reliably, improving
+              code quality, and growing from Engineer I to Engineer II through
+              visible business impact.
+            </p>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight">
+              <strong>90% Code Coverage</strong>
+              <span>Improved quality from 5% to 90% using JUnit, Gherkin-style validation, and disciplined testing.</span>
+            </div>
+            <div class="highlight">
+              <strong>150% AI Productivity Boost</strong>
+              <span>Used Copilot and GenAI workflows heavily for code exploration, debugging, docs, and AI-assisted testing discovery.</span>
+            </div>
+            <div class="highlight">
+              <strong>Engr 1 to Engr 2</strong>
+              <span>Promoted through strong delivery across SPACE, UCS, OnePipeline, and Airwave DP platform work.</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="section">
+          <h2>Core Strengths</h2>
+          <div class="card-grid">
+            <article class="mini-card">
+              <strong>Fast Domain Learning</strong>
+              <p>Quickly learned SPACE, UCS, and Airwave DP workflows while ramping up on Kafka, Flink, Jenkins pipelines, and platform operations.</p>
+            </article>
+            <article class="mini-card">
+              <strong>Reliable Delivery</strong>
+              <p>Known for on-time delivery, active participation in team discussions, strong communication, and timely updates with leads and onshore teams.</p>
+            </article>
+            <article class="mini-card">
+              <strong>Quality and Security</strong>
+              <p>Strong focus on code coverage, secure coding, vulnerabilities, testing discipline, and production readiness.</p>
+            </article>
+            <article class="mini-card">
+              <strong>Ownership Growth</strong>
+              <p>Built confidence taking on more responsibility, handling broader module work, and contributing to platform integrations and AI-driven acceleration.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Technical Skills</h2>
+          <div class="skills-grid">
+            <article class="skill-card">
+              <strong>Languages</strong>
+              <p>Java, TypeScript, JavaScript, SQL</p>
+            </article>
+            <article class="skill-card">
+              <strong>Backend</strong>
+              <p>Spring Boot, Node.js, Express, REST APIs, Microservices, gRPC</p>
+            </article>
+            <article class="skill-card">
+              <strong>Streaming and Data</strong>
+              <p>Kafka, Apache NiFi, Apache Flink, Apache Pulsar</p>
+            </article>
+            <article class="skill-card">
+              <strong>Frontend</strong>
+              <p>React.js, HTML5, CSS3, API Integration</p>
+            </article>
+            <article class="skill-card">
+              <strong>Databases</strong>
+              <p>PostgreSQL, Cassandra, Lucene, Stored Procedures</p>
+            </article>
+            <article class="skill-card">
+              <strong>Cloud and DevOps</strong>
+              <p>AWS, Docker, Kubernetes, Helm Charts, Jenkins, GitHub Actions, S3 API</p>
+            </article>
+            <article class="skill-card">
+              <strong>Quality and Monitoring</strong>
+              <p>JUnit, Gherkin, TDD, SonarQube, Fortify, BlackDuck, New Relic, Sysdig</p>
+            </article>
+            <article class="skill-card">
+              <strong>AI and Automation</strong>
+              <p>Microsoft Copilot, Generative AI APIs, Prompt Engineering, AI Analysis Systems</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Professional Experience</h2>
+          <article class="experience-card">
+            <div class="experience-head">
+              <div>
+                <h3>Verizon India Pvt Ltd - Hyderabad</h3>
+                <p>Software Engineer II</p>
+              </div>
+              <span class="pill">March 2025 - Present</span>
+            </div>
+            <ul>
+              <li>Leading backend architecture development using Node.js and TypeScript for AI-powered enterprise systems.</li>
+              <li>Designed and implemented scalable REST APIs and microservices for distributed enterprise workloads.</li>
+              <li>Made major contributions to OnePipeline integration and expanded ownership in UCS platform work.</li>
+              <li>Worked across Jenkins pipeline builds, New Relic, LOV notifications, scheduled DB transactions, and S3 API implementations.</li>
+              <li>Built AI-driven anomaly detection and analysis flows using Generative AI APIs and Copilot-assisted workflows.</li>
+              <li>Maintained 99.9% uptime, improved throughput, and collaborated closely with onshore teams for requirement clarification and delivery alignment.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card">
+            <div class="experience-head">
+              <div>
+                <h3>Verizon India Pvt Ltd - Hyderabad</h3>
+                <p>Software Engineer I</p>
+              </div>
+              <span class="pill">June 2023 - February 2025</span>
+            </div>
+            <ul>
+              <li>Joined as a fresher and quickly learned the domain, Kafka, Flink, and backend delivery patterns for SPACE data collection.</li>
+              <li>Developed enterprise-grade REST APIs using Java and Spring Boot with strong focus on code quality and secure delivery.</li>
+              <li>Built SSH collector services used to collect stats data from SevOne devices and contributed actively to SPACE data collection.</li>
+              <li>Improved code coverage from 5% to 90% using JUnit, TDD, and Gherkin-oriented test quality practices.</li>
+              <li>Improved API response time by 25% through targeted backend performance optimization.</li>
+              <li>Designed real-time data pipelines using Apache NiFi and Apache Flink, while also exploring Apache Pulsar.</li>
+              <li>Collaborated with frontend teams on React integrations and maintained strong participation in team meetings and review cycles.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section split">
+          <div class="section">
+            <h2>Accomplishments</h2>
+            <ul>
+              <li>Promoted to Engineer II and successfully took on the responsibilities of the new role.</li>
+              <li>Nominated as Star Performer for increasing code coverage from 5% to 90%.</li>
+              <li>Strong contribution to OnePipeline integration and other key business initiatives.</li>
+              <li>Contributed to SPOG deliverables in Airwave DP and explored AI automation of unit test cases.</li>
+              <li>Recognized for strong work ethic, communication, reliability, and openness to feedback.</li>
+            </ul>
+          </div>
+
+          <div class="section">
+            <h2>Performance Focus</h2>
+            <ul>
+              <li>Build deeper end-to-end understanding of the work and application landscape.</li>
+              <li>Take stronger ownership of a module area and reduce dependency on leads.</li>
+              <li>Identify new work opportunities, platform ideas, and process improvements.</li>
+              <li>Use GenAI more efficiently to improve development speed and delivery quality.</li>
+              <li>Increase visibility by participating in Brown Bag sessions, Xzibit, hackathons, and leadership forums.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Platform Highlights</h2>
+          <div class="keywords">
+            <span>SPACE data collection</span>
+            <span>SSH collector service</span>
+            <span>SevOne stats data</span>
+            <span>OnePipeline integration</span>
+            <span>UCS platform ownership</span>
+            <span>Airwave DP</span>
+            <span>SPOG deliverables</span>
+            <span>AI unit test automation discovery</span>
+            <span>Achieving rating</span>
+            <span>Strong manager feedback</span>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Education</h2>
+          <article class="mini-card">
+            <strong>Bachelor of Technology (B.Tech) - Civil Engineering</strong>
+            <p>Jawaharlal Nehru Technological University, Hyderabad</p>
+            <p>Sree Chaitanya College of Engineering, Karimnagar</p>
+            <p>Graduated in 2021</p>
+          </article>
+        </section>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
